@@ -10,6 +10,7 @@
 An open-source, fast, 100% offline-first personal digital planner built with React 19, TypeScript, Vite, Tailwind CSS v4, and IndexedDB. No backend, no accounts, and under 0.85 MB total production footprint.
 
 **Live Demo: [https://p7os.github.io](https://p7os.github.io/)**
+
 **Repository: [(https://github.com/p7os/p7os.github.io](https://github.com/p7os/p7os.github.io)**
 
 ## Features
