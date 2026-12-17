@@ -1,0 +1,9 @@
+{
+  "name": "p7os",
+  "description": "p7os | Professional Personal Planner, Secure, Private, Saves all Your Notes, Media and Events Directly on Your Device",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

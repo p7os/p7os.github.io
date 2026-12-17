@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="6" fill="%230033ff"/><text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="white">P</text></svg>'>
+    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="p7os" />
+    <title>p7os – Open-Source Offline Personal Planner</title>
+    <meta name="description" content="p7os | Open-source, offline-first personal planner that saves all your notes, media, and events securely and privately on your device." />
+    <meta name="keywords" content="p7os, open source, personal planner, private planner, offline planner, digital planner, PWA, IndexedDB" />
+    <meta name="author" content="Jan Klein (p7os)" />
+    <link rel="canonical" href="https://p7os.github.io/" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="p7os" />
+    <meta property="og:url" content="https://p7os.github.io/" />
+    <meta property="og:title" content="p7os – Open-Source Offline Personal Planner" />
+    <meta property="og:description" content="p7os | Open-source, offline-first personal planner that saves all your notes, media, and events securely and privately on your device." />
+    <meta property="og:image" content="https://p7os.github.io/p7os.jpg" />
+    <meta property="og:image:alt" content="p7os – Open-Source Offline Personal Planner" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://p7os.github.io/" />
+    <meta name="twitter:title" content="p7os – Open-Source Offline Personal Planner" />
+    <meta name="twitter:description" content="p7os | Open-source, offline-first personal planner that saves all your notes, media, and events securely and privately on your device." />
+    <meta name="twitter:image" content="https://p7os.github.io/p7os.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "p7os",
+        "url": "https://p7os.github.io/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "All",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "description": "Open-source, offline-first personal planner that saves all your notes, media, and events securely and privately on your device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <style>
+      #loading-fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        padding: 20px;
+        text-align: center;
+        background-color: #0d1117;
+        color: #e6edf3;
+      }
+      #loading-fallback h2 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+      #loading-fallback p {
+        color: #8b949e;
+      }
+      .error-text {
+        color: #ff7b72 !important;
+      }
+    </style>
+</head>
+  <body>
+    <div id="root">
+        <div id="loading-fallback">
+            <h2 id="loading-title">Initializing...</h2>
+            <p id="loading-message">Preparing your secure planner.</p>
+        </div>
+    </div>
+    
+    <script>
+        setTimeout(function() {
+            if (document.getElementById('loading-fallback')) {
+                const title = document.getElementById('loading-title');
+                const msg = document.getElementById('loading-message');
+                if (title && msg) {
+                    title.innerText = "Network Error / Loading Failed";
+                    title.className = "error-text";
+                    msg.innerHTML = "We could not load the necessary files to start the app.<br/><br/>Please refresh the page or check your connection.";
+                }
+            }
+        }, 5000);
+    </script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        const isDev = !!document.querySelector('script[src="/@vite/client"]');
+        if (isDev) {
+          Promise.all([
+            navigator.serviceWorker.getRegistrations().then(regs =>
+              Promise.all(regs.map(reg => reg.unregister())).then(() => regs.length > 0)
+            ),
+            'caches' in window
+              ? caches.keys().then(names => Promise.all(names.map(name => caches.delete(name))))
+              : Promise.resolve()
+          ]).then(([hadSw]) => {
+            if (hadSw) {
+              window.location.reload();
+            }
+          });
+        } else {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+              .then(registration => {
+                console.log('ServiceWorker registration successful with scope: ', registration.scope);
+              })
+              .catch(error => {
+                console.log('ServiceWorker registration failed: ', error);
+              });
+          });
+        }
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

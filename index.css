@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: var(--brand-blue);
+}
+
+:root {
+  /* Professional Light Theme */
+  --bg-color: #ffffff;
+  --card-bg-color: #ffffff;
+  --card-bg-hover: #f0f2f5;
+  --border-color: #d0d7de;
+  --text-color: #24292f;
+  --text-color-light: #24292f;
+  --header-text-color: #1f2328;
+  --brand-blue: #0033ff;
+  --brand-blue-rgb: 0, 51, 255;
+  --brand-link-color: #2e2eff;
+  --button-bg: #f6f8fa;
+  --button-text: #24292f;
+  --button-hover-bg: #f0f2f5;
+  --button-secondary-bg: #6e7781;
+  --button-secondary-hover-bg: #57606a;
+  --button-secondary-text: #ffffff;
+  --input-bg: #ffffff;
+}
+
+.dark {
+  /* Hacker Dark Theme */
+  --bg-color: #000000;
+  --card-bg-color: #0d1117;
+  --card-bg-hover: #161b22;
+  --border-color: #30363d;
+  --text-color: #e6edf3;
+  --text-color-light: #e6edf3;
+  --header-text-color: #ffffff;
+  --brand-blue: #5577ff;
+  --brand-blue-rgb: 85, 119, 255;
+  --brand-link-color: #609cff;
+  --button-bg: #21262d;
+  --button-text: #e6edf3;
+  --button-hover-bg: #30363d;
+  --button-secondary-bg: #30363d;
+  --button-secondary-hover-bg: #484f58;
+  --button-secondary-text: #ffffff;
+  --input-bg: #0d1117;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out forwards;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
