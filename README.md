@@ -21,6 +21,6 @@ Live Demo: [https://p7os.github.io/](https://p7os.github.io/)
 
 ## Creator & License
 
-Open-source edition created by Jan Klein ([https://p7os.github.io/](https://p7os.github.io/)).
+Open-source edition created by Jan Klein [https://p7os.github.io/](https://p7os.github.io/).
 
 Released under the [MIT License](./LICENSE).
