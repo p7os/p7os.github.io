@@ -11,7 +11,7 @@ An open-source, fast, 100% offline-first personal digital planner built with Rea
 
 **Live Demo: [https://p7os.github.io](https://p7os.github.io/)**
 
-**Repository: [(https://github.com/p7os/p7os.github.io](https://github.com/p7os/p7os.github.io)**
+**Repository: [https://github.com/p7os/p7os.github.io](https://github.com/p7os/p7os.github.io)**
 
 ## Features
 
