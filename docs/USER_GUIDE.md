@@ -1,21 +1,21 @@
 # User Guide
 
-Welcome to **p7os** — a private, offline-first personal planner that keeps all your notes, media, and calendar events directly on your device.
+Welcome to **p7os** - a private, offline-first personal planner that keeps all your notes, media, and calendar events directly on your device.
 
 ## Getting Started
 
 1. Open [https://p7os.github.io/](https://p7os.github.io/) (or your self-hosted instance).
 2. Wait a moment on your first visit so the app can cache itself for offline use.
-3. No sign-up or login is required — your local workspace is ready right away.
+3. No sign-up or login is required - your local workspace is ready right away.
 
 The top navigation bar gives you quick access to:
 
-- **Events** — Monthly calendar and timed appointments
-- **Notes** — Notebooks and rich multi-block notes
-- **Sync** — Delta Sync and Full Backup / Restore
-- **About** — Built-in manual and technical overview
-- **Search** — Instant search across note titles, text blocks, and events
-- **Theme Toggle** — Switch between Dark and Light mode
+- **Events** - Monthly calendar and timed appointments
+- **Notes** - Notebooks and rich multi-block notes
+- **Sync** - Delta Sync and Full Backup / Restore
+- **About** - Built-in manual and technical overview
+- **Search** - Instant search across note titles, text blocks, and events
+- **Theme Toggle** - Switch between Dark and Light mode
 
 ---
 
@@ -50,7 +50,7 @@ The top navigation bar gives you quick access to:
 
 ## Syncing Between Devices (Delta Sync)
 
-**Delta Sync** lets you move only what changed since your last export — fast and ideal for everyday updates between desktop and phone.
+**Delta Sync** lets you move only what changed since your last export - fast and ideal for everyday updates between desktop and phone.
 
 1. On **Device A**, open **Sync** and click **Export Changes**.
    - This downloads a file named `p7os_changes_YYYY-MM-DD.json`.
@@ -68,7 +68,7 @@ The top navigation bar gives you quick access to:
 Use **Full Backup** regularly for long-term archives or when moving to a brand-new device.
 
 - **Create Full Backup:** Downloads `p7os_full_backup_YYYY-MM-DD.json` containing all active notebooks, notes, media, and events. Store this file somewhere safe (e.g., an external drive or your preferred encrypted archive).
-- **Restore from Backup:** Overwrites **all** current local data with the selected backup file. Use with caution — a confirmation dialog appears before anything is erased.
+- **Restore from Backup:** Overwrites **all** current local data with the selected backup file. Use with caution - a confirmation dialog appears before anything is erased.
 
 > **Important:** Because **p7os** has no cloud server, clearing your browser's site data or uninstalling your browser without a backup will permanently erase your local records.
 
