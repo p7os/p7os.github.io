@@ -181,8 +181,14 @@ export const AboutView: React.FC = () => {
             p7os.github.io
           </a>.
         </p>
-        <p className="text-[var(--text-color)]">
+        <p className="text-[var(--text-color)] mb-2">
           Built with a focus on speed, reliability, and true local privacy, <strong>p7os</strong> delivers a clean, inspectable digital workspace directly on your device without cloud dependencies.
+        </p>
+        <p className="text-[var(--text-color)]">
+          Source code, documentation, and contributions:{' '}
+          <a href="https://github.com/p7os/p7os.github.io" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-link-color)] hover:underline font-semibold">
+            github.com/p7os/p7os.github.io
+          </a>
         </p>
       </div>
 
