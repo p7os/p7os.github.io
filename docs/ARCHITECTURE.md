@@ -97,7 +97,7 @@ export interface CalendarEvent {
 
 | Object Store | Key Path | Indexes | Notes |
 | --- | --- | --- | --- |
-| `notebooks` | `id` (`autoIncrement: true`) | — | Soft-deleted with `deleted: true` |
+| `notebooks` | `id` (`autoIncrement: true`) | - | Soft-deleted with `deleted: true` |
 | `notes` | `id` (`autoIncrement: true`) | `notebookId` (non-unique) | Ordered by `order` ascending |
 | `events` | `id` (`autoIncrement: true`) | `date` (non-unique) | Filtered by `YYYY-MM-DD` |
 
@@ -153,7 +153,7 @@ Before any import or restore touches IndexedDB, the parsed JSON is strictly vali
 
 During `importAndMergeChanges`:
 
-1. If an incoming record ID does **not** exist locally, it is inserted — **even if `deleted: true`**. Keeping unknown tombstones prevents an older copy of a record arriving later from resurrecting a deleted entry.
+1. If an incoming record ID does **not** exist locally, it is inserted - **even if `deleted: true`**. Keeping unknown tombstones prevents an older copy of a record arriving later from resurrecting a deleted entry.
 2. If an incoming record ID **does** exist locally, it overwrites the local record only when `item.lastModified > existingItem.lastModified`.
 3. Note: Because media blocks are embedded as data URLs, conflict resolution operates at the **note** level (not per block).
 
