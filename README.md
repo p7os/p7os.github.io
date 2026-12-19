@@ -23,6 +23,6 @@ An open-source, fast, 100% offline-first personal digital planner built with Rea
 
 ## Creator & License
 
-Open-source edition created by Jan Klein [https://p7os.github.io](https://p7os.github.io/).
+Open-source edition created by Jan Klein [https://p7os.github.io](https://ict.pages.dev/).
 
 Released under the [MIT License](./LICENSE).
